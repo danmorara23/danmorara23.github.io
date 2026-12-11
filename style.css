@@ -558,6 +558,13 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
   .save-note { flex-basis: 100%; }
 }
 
+@media (max-width: 380px) {
+  .site-nav a { padding: 7px 6px; font-size: 12px; }
+  .brand-text strong { font-size: 14px; }
+  .brand-mark svg { width: 30px; height: 30px; }
+  .calc-form, .calc-results { padding: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
