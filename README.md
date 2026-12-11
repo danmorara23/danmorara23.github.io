@@ -16,9 +16,9 @@
 ## 채널
 
 - 크몽: <https://kmong.com/@허니스트스튜디오> — 2027 올인원 가계부·자산관리 가이드 + 템플릿
-- 유튜브: <https://www.youtube.com/@정민수-h2b>
+- 유튜브: <https://www.youtube.com/@honeiststudio>
 - 인스타그램: <https://www.instagram.com/honeist80/>
-- 틱톡: <https://www.tiktok.com/@user7786529482605>
+- 틱톡: <https://www.tiktok.com/@honeiststudio>
 
 ## 배포
 
