@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 월급·자산 배분 계산기 | 허니스트스튜디오</title>
+<meta name="description" content="월 실수령액만 입력하면 소비·저축·투자 배분, 비상금 목표, 연간 저축액과 목표 달성 시점까지 바로 계산되는 무료 도구. 허니스트스튜디오(Honeist Studio).">
+<meta name="theme-color" content="#FFFBF3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 월급·자산 배분 &amp; 저축 목표 계산기 | 허니스트스튜디오">
+<meta property="og:description" content="월 실수령액만 넣으면 소비·저축·투자 배분과 비상금, 연간 저축액, 목표 달성 시점까지 한 번에 계산됩니다.">
+<meta property="og:site_name" content="허니스트스튜디오">
+<meta property="og:url" content="https://honeist0-collab.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2B94B'/%3E%3Cpath d='M32 12l14 8v16l-14 8-14-8V20z' fill='%23fff'/%3E%3Ccircle cx='32' cy='28' r='6' fill='%238A5A1B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="허니스트스튜디오 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="">
+          <rect width="64" height="64" rx="16" fill="#F2B94B"/>
+          <path d="M32 12l14 8v16l-14 8-14-8V20z" fill="#FFFDF8"/>
+          <circle cx="32" cy="28" r="6" fill="#8A5A1B"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>허니스트스튜디오</strong>
+        <small>Honeist Studio</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#calculator">계산기</a>
+      <a href="#tips">활용 팁</a>
+      <a href="#channels">채널</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">무료 웹 도구 · 2027</p>
+      <h1>2027 월급·자산 배분<br><span class="hl">저축 목표 계산기</span></h1>
+      <p class="lede">월 실수령액 하나만 넣으세요. 소비·저축·투자 비율을 직접 조절하면 비상금 목표, 연간 예상 저축액, 목표 달성 시점까지 바로 나옵니다. 가입도, 앱 설치도 필요 없습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">지금 계산하기</a>
+        <a class="btn btn-ghost" href="#channels">허니스트스튜디오 채널</a>
+      </div>
+      <ul class="hero-facts">
+        <li>설치 없이 브라우저에서</li>
+        <li>입력값은 내 기기에만 저장</li>
+        <li>광고·회원가입 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="card calculator">
+        <form class="calc-form" id="calc-form" novalidate>
+          <div class="form-block">
+            <label class="field-label" for="salary">월 실수령액</label>
+            <div class="money-input">
+              <input id="salary" name="salary" type="text" inputmode="numeric" autocomplete="off"
+                     value="3,000,000" aria-describedby="salary-help">
+              <span class="money-unit">원</span>
+            </div>
+            <p class="field-help" id="salary-help">세후 통장에 들어오는 금액을 적어 주세요. (예: 3,000,000)</p>
+            <div class="chips" role="group" aria-label="월 실수령액 빠른 선택">
+              <button type="button" class="chip" data-salary="2500000">250만</button>
+              <button type="button" class="chip" data-salary="3000000">300만</button>
+              <button type="button" class="chip" data-salary="4000000">400만</button>
+              <button type="button" class="chip" data-salary="5000000">500만</button>
+              <button type="button" class="chip" data-salary="7000000">700만</button>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <h2 class="block-title">자산 배분</h2>
+              <span class="sum-badge" id="sum-badge">합계 100%</span>
+            </div>
+            <div class="alloc-bar" aria-hidden="true">
+              <span class="seg seg-spend" id="bar-spend"></span>
+              <span class="seg seg-save" id="bar-save"></span>
+              <span class="seg seg-invest" id="bar-invest"></span>
+            </div>
+
+            <div class="alloc-row alloc-spend">
+              <div class="alloc-head">
+                <label for="spend">소비</label>
+                <output class="alloc-pct" id="spend-pct" for="spend">50%</output>
+              </div>
+              <input type="range" id="spend" data-key="spend" min="0" max="100" step="1" value="50">
+              <p class="alloc-amount"><span id="spend-amount">1,500,000</span>원 <span class="muted">/ 월</span></p>
+            </div>
+
+            <div class="alloc-row alloc-save">
+              <div class="alloc-head">
+                <label for="save">저축</label>
+                <output class="alloc-pct" id="save-pct" for="save">30%</output>
+              </div>
+              <input type="range" id="save" data-key="save" min="0" max="100" step="1" value="30">
+              <p class="alloc-amount"><span id="save-amount">900,000</span>원 <span class="muted">/ 월</span></p>
+            </div>
+
+            <div class="alloc-row alloc-invest">
+              <div class="alloc-head">
+                <label for="invest">투자</label>
+                <output class="alloc-pct" id="invest-pct" for="invest">20%</output>
+              </div>
+              <input type="range" id="invest" data-key="invest" min="0" max="100" step="1" value="20">
+              <p class="alloc-amount"><span id="invest-amount">600,000</span>원 <span class="muted">/ 월</span></p>
+            </div>
+            <p class="field-help">슬라이더 하나를 움직이면 나머지 두 비율이 자동으로 조정되어 합계는 항상 100%가 됩니다.</p>
+
+            <div class="preset-row" role="group" aria-label="배분 프리셋">
+              <span class="preset-label">빠른 배분</span>
+              <button type="button" class="chip" data-preset="50,30,20">50·30·20</button>
+              <button type="button" class="chip" data-preset="60,25,15">60·25·15</button>
+              <button type="button" class="chip" data-preset="40,40,20">40·40·20</button>
+              <button type="button" class="chip" data-preset="30,50,20">30·50·20</button>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <h2 class="block-title">목표 설정</h2>
+            <div class="field-grid">
+              <div>
+                <span class="field-label" id="months-label">비상금 기준</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="months-label">
+                  <button type="button" role="radio" aria-checked="false" data-months="3">3개월</button>
+                  <button type="button" role="radio" aria-checked="true" data-months="6" class="is-active">6개월</button>
+                  <button type="button" role="radio" aria-checked="false" data-months="12">12개월</button>
+                </div>
+                <p class="field-help">월 소비액의 몇 개월치를 비상금으로 둘지 정합니다. 보통 3~6개월을 권장합니다.</p>
+              </div>
+              <div>
+                <label class="field-label" for="goal">목표 금액 <span class="muted">(선택)</span></label>
+                <div class="money-input">
+                  <input id="goal" name="goal" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000">
+                  <span class="money-unit">원</span>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="saved">현재 모은 돈 <span class="muted">(선택)</span></label>
+                <div class="money-input">
+                  <input id="saved" name="saved" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2,000,000">
+                  <span class="money-unit">원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="copy-btn">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="reset-btn">초기화</button>
+            <span class="save-note" id="save-note" role="status" aria-live="polite">입력값은 이 브라우저에 자동 저장됩니다.</span>
+          </div>
+        </form>
+
+        <aside class="calc-results" aria-label="계산 결과">
+          <h2 class="results-title">계산 결과</h2>
+          <div class="result-list" id="results" aria-live="polite">
+            <div class="result-card result-main">
+              <p class="result-label">월 저축 + 투자</p>
+              <p class="result-value"><span id="r-monthly">1,500,000</span><span class="won">원</span></p>
+              <p class="result-note" id="r-monthly-note">실수령액의 50%</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label">연간 예상 저축액</p>
+              <p class="result-value"><span id="r-yearly">18,000,000</span><span class="won">원</span></p>
+              <p class="result-note">저축 + 투자 × 12개월 (수익률 미반영)</p>
+            </div>
+            <div class="result-card">
+              <p class="result-label" id="r-emergency-label">비상금 목표 · 6개월</p>
+              <p class="result-value"><span id="r-emergency">9,000,000</span><span class="won">원</span></p>
+              <p class="result-note" id="r-emergency-note">월 소비 1,500,000원 × 6개월</p>
+            </div>
+            <div class="result-card result-goal">
+              <p class="result-label">목표 달성 예상</p>
+              <p class="result-value" id="r-goal">—</p>
+              <p class="result-note" id="r-goal-note">목표 금액을 입력하면 달성 시점을 계산해 드려요.</p>
+            </div>
+          </div>
+          <p class="results-foot">계산 결과는 참고용이며, 투자 권유나 금융 상품 추천이 아닙니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tips" id="tips">
+    <div class="wrap">
+      <h2 class="section-title">이렇게 쓰면 좋아요</h2>
+      <p class="section-lede">계산기 숫자를 그대로 실행에 옮기는 세 가지 방법.</p>
+      <div class="tip-grid">
+        <article class="tip-card">
+          <span class="tip-no">01</span>
+          <h3>월급날, 먼저 떼어 두기</h3>
+          <p>저축·투자 금액은 월급이 들어온 날 자동이체로 먼저 빼두세요. 남은 돈으로 생활하는 방식이 훨씬 지키기 쉽습니다.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-no">02</span>
+          <h3>비상금은 소비 3~6개월치</h3>
+          <p>예상치 못한 지출에 대비한 비상금은 월 소비액의 3~6개월치가 일반적입니다. 비상금은 수익률보다 꺼내기 쉬운 곳에 두세요.</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-no">03</span>
+          <h3>투자 비중은 여윳돈으로</h3>
+          <p>투자는 당장 써야 할 돈이 아닌 여윳돈으로만. 비율을 높이기 전에 비상금이 채워졌는지 먼저 확인하세요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="channels">
+    <div class="wrap">
+      <h2 class="section-title">허니스트스튜디오</h2>
+      <p class="section-lede">돈 관리와 일상을 다루는 콘텐츠와 자료를 아래 채널에서 만나보세요.</p>
+      <div class="channel-grid">
+        <a class="channel-card" href="https://kmong.com/@%ED%97%88%EB%8B%88%EC%8A%A4%ED%8A%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon icon-kmong" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>
+          </span>
+          <span class="channel-body">
+            <strong>크몽 · 가이드 + 템플릿</strong>
+            <span>2027 올인원 가계부·자산관리 가이드 (PDF·엑셀·노션)</span>
+          </span>
+          <span class="channel-go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="channel-card" href="https://www.youtube.com/@%EC%A0%95%EB%AF%BC%EC%88%98-h2b" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon icon-youtube" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="channel-body">
+            <strong>유튜브 · 정민수</strong>
+            <span>30초 숏폼과 로파이 BGM</span>
+          </span>
+          <span class="channel-go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="channel-card" href="https://www.instagram.com/honeist80/" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon icon-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="channel-body">
+            <strong>인스타그램 · @honeist80</strong>
+            <span>짧은 릴스로 만나는 허니스트스튜디오</span>
+          </span>
+          <span class="channel-go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="channel-card" href="https://www.tiktok.com/@user7786529482605" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon icon-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a4 4 0 1 1-3.2-3.92"/><path d="M14 6.5c.9 1.6 2.4 2.6 4.3 2.8"/></svg>
+          </span>
+          <span class="channel-body">
+            <strong>틱톡 · @user7786529482605</strong>
+            <span>매일 짧게 보는 30초 영상</span>
+          </span>
+          <span class="channel-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">허니스트스튜디오 <span class="muted">Honeist Studio</span></p>
+    <p class="footer-note">© 2027 Honeist Studio. 이 페이지의 계산 결과는 참고용 정보이며 투자 권유가 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
