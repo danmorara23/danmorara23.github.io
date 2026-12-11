@@ -92,11 +92,12 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.site-nav { display: flex; gap: 6px; }
+.site-nav { display: flex; gap: 6px; flex-shrink: 0; }
 .site-nav a {
   padding: 8px 12px;
   border-radius: 999px;
   font-size: 14px;
+  white-space: nowrap;
   color: var(--ink-soft);
 }
 .site-nav a:hover { background: var(--bg-soft); color: var(--ink); }
@@ -542,7 +543,10 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
   .site-nav { gap: 0; }
-  .site-nav a { padding: 8px 9px; font-size: 13px; }
+  .site-nav a { padding: 8px 8px; font-size: 13px; }
+  .header-inner { gap: 10px; min-height: 58px; }
+  .brand { gap: 8px; }
+  .brand-text strong { font-size: 15px; }
   .brand-text small { display: none; }
   .hero { padding: 44px 0 36px; }
   .hero-actions .btn { flex: 1 1 auto; }
